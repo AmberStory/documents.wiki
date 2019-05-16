@@ -1,7 +1,7 @@
 # string类型数字快速转换为number类型数字
 a = '1'; typeof a;&nbsp;&nbsp;//"string"  
 a = +a; typeof a;&nbsp;&nbsp;//"number"  
-# es6结构并初始化  
+# es6解构并初始化  
 const {cityId, cityName} = data || { cityId: 0, cityName: ''}
 # 多个条件判断取值，省略if的写法
 const url = {
