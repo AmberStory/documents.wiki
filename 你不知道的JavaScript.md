@@ -34,6 +34,20 @@ let关键字将变量绑定在任意作用域中（通常是{···}内部）<br
   console.log(bra);  //ReferenceError
 `
 ### 变量提升
+>引擎会在解释JavaScript代码之前首先对其进行编译，编译阶段中的一部分工作就是找到所有的声明，并用合适的作用域将他们关联起来。所以，包括变量在内的所有声明都会在代码被执行前首先被处理。<br>
+---
+思考以下代码：<br>
+`a = 2;  
+var a;  
+console.log(a);`
+---
+console.log(a);会打印2<br>
+分析原因：<br>
+上述代码的处理顺序实际上是：<br>
+`var a;  
+a = 2;  
+console.log(a);`<br>
+因为引擎会先对变量做预解析，然后再赋值。<br><br><br><br><br><br><br>
 ### undefined、ReferenceError、TypeError
 **undefined:** 定义了某个变量，但是却没有赋值，会报undefined，它是JavaScript原始数据类型。<br>
 `var a; console.log(a);  //undefined`<br>
