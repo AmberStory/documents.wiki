@@ -11,9 +11,9 @@
 >属于这个函数的全部变量都可以在整个函数范围内使用。<br>
 function foo(a){
   var b=1;  
-  function bra() {
-  // 这里面也可以使用b
-}
+  function bra() {<br>
+  // 这里面也可以使用b<br>
+  }<br>
 }`
 ### 块级作用域
 通常情况下JavaScript不存在块级作用域，像下面这行代码：  
@@ -23,12 +23,21 @@ function foo(a){
 }
   congsole.log(bra);  //2
 `<br>
-if内部通过var定义的变量，在外边仍然可以使用。  
-***
-正在的块级作用域：let关键字将变量绑定在任意作用域中（通常是{···}内部）<br>
+在if的内部通过var定义的变量，在外边仍然可以使用。  
+
+es6语法下的块级作用域：  
+let关键字将变量绑定在任意作用域中（通常是{···}内部）<br>
 `if(){
   let bar = 2;
   console.log(bra);  //2
 }
-  congsole.log(bra);  //ReferenceError
+  console.log(bra);  //ReferenceError
 `
+### 变量提升
+### undefined、ReferenceError、TypeError
+**undefined:** 定义了某个变量，但是却没有赋值，会报undefined，它是JavaScript原始数据类型。<br>
+`var a; console.log(a);  //undefined`<br>
+**ReferenceError:** 当尝试引用一个未定义的变量时，会报改错。<br>
+`console.log(b);  //Uncaught ReferenceError: b is not defined`<br>
+**TypeError:** 当传入函数的操作数或参数的类型并非操作符或函数所预期的类型时，将抛出一个 TypeError 类型错误。<br>
+`var fn; fn(); //Uncaught TypeError: fn is not a function`<br>
