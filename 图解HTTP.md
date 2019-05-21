@@ -3,17 +3,34 @@
 302：临时重定向；<br>
 307：临时重定向；<br>
 308：永久重定向。<br>
-### location
-该字段配合3xx的响应，将提供重定向的URI；
 **注意：301和302这两种方法进行跳转的时候，都会将post请求改为test请求；307和308这两种方法进行重定向，禁止改变请求方法。**<br>
+
+### location
+该字段配合3xx的响应，将提供重定向的URI。
 ### catch-control
-no-catch：强制进行服务端校验；
-no-store：不对资源进行缓存；
+no-catch：强制进行服务端校验；<br>
+no-store：不对资源进行缓存；<br>
 max-age：失效前的最大期限；
 ## cookie和session
-### cookie
+### Cookie
 Cookie 技术通过在请求和响应报文中写入Cookie信息来控制客户端的状态。<br>
 Cookie 会根据从服务器端发送的响应报文内的一个叫做Set-Cookie的首部字段信息，通知客户端保存Cookie。当下次客户端再往该服务器发送请求时，客户端会自动在请求报文中加入Cookie 值后发送出去。<br>
+
+**Set-Cookie字段的属性**
+* name <br>
+Cookie中属性的名称；
+* value <br>
+属性对应的值；
+* expires <br>
+Cookie的expires 属性指定浏览器可发送Cookie 的有效期。当省略expires 属性时，Cookie仅在浏览器关闭之前有效。
+* path <br>
+Cookie 的path 属性可用于限制指定Cookie 的发送范围的文件目录。若不指定，则默认为文档所在文件目录。
+* domain <br>
+通过Cookie的domain属性指定的域名可做到与结尾匹配一致。比如， 当指定http://example.com 后， 除http://example.com 以外，Example Domain或www2.example.com等都可以发送Cookie。因此，除了针对具体指定的多个域名发送Cookie 之外，不指定domain 属性显得更安全。
+* secure <br>
+Cookie 的secure 属性用于限制Web 页面仅在HTTPS 安全连接时，才可以发送Cookie。当省略secure 属性时，不论HTTP 还是HTTPS，都会对Cookie 进行回收。
+* HttpOnly <br>
+添加改属性之后，通常从Web页面内还可以对Cookie 进行读取操作。但使用JavaScript 的document.cookie 就无法读取附加HttpOnly 属性后的Cookie 的内容了。因此，也就无法在XSS 中利用JavaScript 劫持Cookie 了。<br>
 
 接下来，以client指代客户端，server指代服务端，说明一个 cookie 的整个作用机制：<br>
 产生 cookie：client 第一次访问 server，server 在响应头中设置一个 cookie 返回给 client，cookie 的内容为要保存的数据；<br>
@@ -22,19 +39,33 @@ Cookie 会根据从服务器端发送的响应报文内的一个叫做Set-Cookie
 解析 cookie：server 得到 client 传递的 cookie 之后，会解析 cookie，然后将相应的信息返回给 client；<br>
 在 cookie 没有失效之前，cookie 的使用都是围绕2,3,4三部分来进行的，第1步一般只需要进行一次。
 
-参考文献：https://juejin.im/post/5a7c6c415188257a780da590
 ### 通过Cookie来管理Session
 Session 是存储在服务器端的，避免了在客户端Cookie中存储敏感数据。 Session 可以存储在HTTP服务器的内存中，也可以存在内存数据库（如redis）中， 对于重量级的应用甚至可以存储在数据库中。<br>
 
 我们以存储在redis中的Session为例，还是考察如何验证用户登录状态的问题。
 
-用户提交包含用户名和密码的表单，发送HTTP请求。
-服务器验证用户发来的用户名密码。
-如果正确则把当前用户名（通常是用户对象）存储到redis中，并生成它在redis中的ID。
+用户提交包含用户名和密码的表单，发送HTTP请求。<br>
+服务器验证用户发来的用户名密码。<br>
+如果正确则把当前用户名（通常是用户对象）存储到redis中，并生成它在redis中的ID。<br>
 
-这个ID称为Session ID，通过Session ID可以从Redis中取出对应的用户对象， 敏感数据（比如authed=true）都存储在这个用户对象中。
+这个ID称为Session ID，通过Session ID可以从Redis中取出对应的用户对象， 敏感数据（比如authed=true）都存储在这个用户对象中。<br>
 
-设置Cookie为sessionId=xxxxxx|checksum并发送HTTP响应， 仍然为每一项Cookie都设置签名。
-用户收到HTTP响应后，便看不到任何敏感数据了。在此后的请求中发送该Cookie给服务器。
-服务器收到此后的HTTP请求后，发现Cookie中有SessionID，进行放篡改验证。
-如果通过了验证，根据该ID从Redis中取出对应的用户对象， 查看该对象的状态并继续执行业务逻辑。
+向客户端返回响应时，会在首部字段Set-Cookie内写入Session ID。<br>
+客户端接收到从服务器端发来的Session ID 后，会将其作为Cookie 保存在本地。下次向服务器发送请求时，浏览器会自动发送Cookie，所以Session ID 也随之发送到服务器。<br>
+服务器收到此后的HTTP请求后，发现Cookie中有SessionID，进行篡改验证。如果Session ID 被第三方盗走，对方就可以伪装成你的身份进行恶意操作了。另外，为减轻跨站脚本攻击（XSS）造成的损失，建议事先在Cookie内加上httponly 属性。<br>
+如果通过了验证，根据该ID从Redis中取出对应的用户对象， 查看该对象的状态并继续执行业务逻辑。<br>
+
+### 使用Cookie和Session
+一般情况下，Cookie数据存在本地，Session数据存在服务器端。以添加购物车为例。<br>
+未登录情况下：购物车数据存在Cookie中；<br>
+登录情况下：购物车数据存在Session中。<br>
+cookie：<br>
+优点：数据保存在用户浏览器中，不占用服务端内存；用户体检效果好；代码实现简单；<br>
+缺点：cookie的存储空间只有4k；更换设备时，购物车信息不能同步；cookie禁用，不提供保存。<br>
+session：<br>
+优点：数据能够持久化；实现了购物车同步；<br>
+缺点：增加了数据库的压力，速度慢。<br>
+
+参考文献：https://zhuanlan.zhihu.com/p/27669892 <br>
+参考文献：https://juejin.im/post/5a7c6c415188257a780da590 <br>
+参考文献：https://cloud.tencent.com/developer/article/1130355
