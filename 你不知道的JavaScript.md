@@ -41,13 +41,31 @@ let关键字将变量绑定在任意作用域中（通常是{···}内部）<br
 var a;  
 console.log(a);`
 ---
-console.log(a);会打印2<br>
+打印：2<br>
 分析原因：<br>
 上述代码的处理顺序实际上是：<br>
 `var a;  
 a = 2;  
 console.log(a);`<br>
-因为引擎会先对变量做预解析，然后再赋值。<br><br><br><br><br><br><br>
+因为引擎会先对变量做预解析，然后再赋值。<br>
+
+再来看一组例子:<br>
+`foo(); function foo() { console.log(a); var a=1; }`<br>
+打印：undefined <br>
+分析原因：<br>
+上述代码的处理顺序实际上是：<br>
+`function foo() { var a; console.log(a); a=1; } foo();`<br>
+foo函数声明被提升了，因此可以先调用，再声明。但是函数表达式并不会被提升。<br>
+
+`foo(); var foo = function bar() { ··· }`<br>
+打印：TypeError
+分析原因：<br>
+上述代码的处理顺序实际上是：<br>
+`var foo; foo(); foo = function () {}` <br>
+虽然foo已经被定义了，但是被没有赋值，foo的值相当于是undefined，当对undefined进行函数调用的时候，会导致非法操作，因此抛出TypeError。<br>
+
+注意：函数声明和变量声明都会被提升，但是函数会先被提升，然后才是变量。如果是重复声明的var，则会被忽略，但是如果是重复声明的函数，则后面的声明会覆盖前面的声明。
+
 ### undefined、ReferenceError、TypeError
 **undefined:** 定义了某个变量，但是却没有赋值，会报undefined，它是JavaScript原始数据类型。<br>
 `var a; console.log(a);  //undefined`<br>
