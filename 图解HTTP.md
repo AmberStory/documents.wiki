@@ -55,6 +55,8 @@ Session 是存储在服务器端的，避免了在客户端Cookie中存储敏感
 服务器收到此后的HTTP请求后，发现Cookie中有SessionID，进行篡改验证。如果Session ID 被第三方盗走，对方就可以伪装成你的身份进行恶意操作了。另外，为减轻跨站脚本攻击（XSS）造成的损失，建议事先在Cookie内加上httponly 属性。<br>
 如果通过了验证，根据该ID从Redis中取出对应的用户对象， 查看该对象的状态并继续执行业务逻辑。<br>
 
+Session 代表着服务器和客户端一次会话的过程，当客户端关闭会话，或者 Session 超时失效时会话结束。
+
 ### 使用Cookie和Session
 一般情况下，Cookie数据存在本地，Session数据存在服务器端。以添加购物车为例。<br>
 未登录情况下：购物车数据存在Cookie中；<br>
