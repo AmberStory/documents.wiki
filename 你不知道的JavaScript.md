@@ -143,6 +143,20 @@ object.getNameFunc()执行之后实际上返回一个匿名函数，第二个括
 `function foo(a){this.a = a;}`<br>
 `var bar = new foo(2);`<br>
 `console.log(bar.a);`<br>
-打印：2
+打印：2 <br> 
 
+**几种绑定关系的优先级** <br>
+* 显示绑定 > 隐式绑定 <br>
+* new绑定 > 隐式绑定 <br>
+* new绑定 > 显示绑定 <br>
+
+**es6箭头函数中this的指向** <br>
+> 箭头函数的this是在定义函数时绑定的，不是在执行过程中绑定的。简单的说，函数在定义时，this就继承了定义函数的对象。一旦确定了箭头函数的this指向，就无法进行修改。<br>
+
+`function foo() { return (a)=>{console.log(this.a);} }`<br>
+`var obj1 = { a:2 };`<br>
+`var obj2 = { a:3 };`<br>
+`var bar = foo.call(obj1);`<br>
+`bar.call(obj2);`<br>
+打印：2
 
