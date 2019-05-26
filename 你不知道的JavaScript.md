@@ -34,13 +34,13 @@ let关键字将变量绑定在任意作用域中（通常是{···}内部）<br
   console.log(bra);  //ReferenceError
 `
 ### 变量提升
->引擎会在解释JavaScript代码之前首先对其进行编译，编译阶段中的一部分工作就是找到所有的声明，并用合适的作用域将他们关联起来。所以，包括变量在内的所有声明都会在代码被执行前首先被处理。  
----
+>引擎会在解释JavaScript代码之前首先对其进行编译，编译阶段中的一部分工作就是找到所有的声明，并用合适的作用域将他们关联起来。所以，包括变量在内的所有声明都会在代码被执行前首先被处理。 <br> 
+
 思考以下代码：<br>
 `a = 2;  
 var a;  
 console.log(a);`
----
+<br>
 打印：2<br>
 分析原因：<br>
 上述代码的处理顺序实际上是：<br>
@@ -80,14 +80,69 @@ foo函数声明被提升了，因此可以先调用，再声明。函数里变�
 
 `function foo() { var a=2; function bar() { console.log(a); } return bar;} var baz = foo(); baz(); //2`# 
 
-### this词法
+## 关于this
 > this是在运行时进行绑定的，不是在编写时绑定的，它的上下文取决于函数调用时的各种条件。this的绑定和函数的声明位置没有任何关系，只取决于函数的调用方式。<br>
 
 更正：书中this一章中的1.2.2节中，有一段代码经过验证，和书中给的结果不太一致，代码如下：<br>
 `function foo() {var a =2; this.bar();} function bar() { console.log(this.a); } foo();`<br>
 打印结果：undefined <br>
 书中给的结果是ReferenceError: a is not defined <br>
-实际上这里的this指向的是window，如果window上面没有某个对象的话，都会输出undefined，所以这里的this.a也会输出undefined。
+实际上这里的this指向的是window，如果window上面没有某个对象的话，都会输出undefined，所以这里的this.a也会输出undefined。<br>
 
+### this全面解析
+> this的绑定规则分为四种：默认绑定、隐式绑定、显示绑定、new绑定 <br>
+
+**默认绑定** <br>
+> 不带任何修饰的函数引用进行调用的 <br>
+
+例举1：<br>
+`var a = 1; function foo() {console.log(a);} foo()` <br>
+打印：1 <br>
+
+例举2：<br>
+`var name = "The Window";`<br>
+　　`var object = {`<br>
+　　　　`name : "My Object",`<br>
+　　　　`getNameFunc : function(){`<br>
+　　　　　　`return function(){`<br>
+　　　　　　　　`return this.name;`<br>
+　　　　　　`};`<br>
+　　　　`}`<br>
+　　`};`<br>
+`console.log(object.getNameFunc()());`<br>
+打印：The Window <br>
+分析原因：<br>
+object.getNameFunc()执行之后实际上返回一个匿名函数，第二个括号表示执行这个匿名函数 <br>
+
+**隐式绑定**
+> 当函数引用有上下文对象时，或者说被某个对象拥有或者包含，这个时候会产生隐式引用。<br>
+
+例举1：<br>
+`var a=1; function foo() {console.log(this.a)} var obj = {a:2, foo: foo}; obj.foo();` <br>
+打印：2 <br>
+分享原因：当调用foo函数的时候，它的前面加上了对obj的引用。<br>
+
+注意一种情况：隐式丢失。<br>
+`var a=1; function foo() {console.log(this.a)} var obj = {a:2, foo: foo}; var fn = obj.foo;`<br>
+`fn();`<br>
+打印：1 <br>
+分析原因：fn实际上是对foo函数的直接引用，此时fn实际上是一个不带任何修饰的函数调用，应用了默认绑定。<br>
+注意，参数传递其实也隐藏了是一种赋值，会进行默认绑定。<br>
+
+**显示绑定** <br>
+> 如果想在某个对象上强制调用某个函数，那么称之为显示绑定。call，apply可以提供显示绑定方法。<br>
+
+例举1：<br>
+`function foo() {console.log(this.a)} obj={a:1}; foo.call(obj);` <br>
+打印：1 <br>
+
+**new绑定** <br>
+> 使用new来调用函数时，可以影响函数this的绑定行为。<br>
+
+例举1：<br>
+`function foo(a){this.a = a;}`<br>
+`var bar = new foo(2);`<br>
+`console.log(bar.a);`<br>
+打印：2
 
 
