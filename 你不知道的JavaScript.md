@@ -55,7 +55,7 @@ console.log(a);`<br>
 分析原因：<br>
 上述代码的处理顺序实际上是：<br>
 `function foo() { var a; console.log(a); a=1; } foo();`<br>
-foo函数声明被提升了，因此可以先调用，再声明。但是函数表达式并不会被提升。<br>
+foo函数声明被提升了，因此可以先调用，再声明。函数里变量a的声明虽然也被提升，但打印之前并没有被赋值，所以回报undefined。另外注意，函数表达式并不会被提升。<br>
 
 `foo(); var foo = function bar() { ··· }`<br>
 打印：TypeError
@@ -73,3 +73,21 @@ foo函数声明被提升了，因此可以先调用，再声明。但是函数�
 `console.log(b);  //Uncaught ReferenceError: b is not defined`<br>
 **TypeError:** 当传入函数的操作数或参数的类型并非操作符或函数所预期的类型时，将抛出一个 TypeError 类型错误。<br>
 `var fn; fn(); //Uncaught TypeError: fn is not a function`<br>
+
+### 作用域闭包
+什么是闭包? <br>
+函数发生在本身的词法作用域以外执行，就产生了闭包。<br>
+
+`function foo() { var a=2; function bar() { console.log(a); } return bar;} var baz = foo(); baz(); //2`# 
+
+### this词法
+> this是在运行时进行绑定的，不是在编写时绑定的，它的上下文取决于函数调用时的各种条件。this的绑定和函数的声明位置没有任何关系，只取决于函数的调用方式。<br>
+
+更正：书中this一章中的1.2.2节中，有一段代码经过验证，和书中给的结果不太一致，代码如下：<br>
+`function foo() {var a =2; this.bar();} function bar() { console.log(this.a); } foo();`<br>
+打印结果：undefined <br>
+书中给的结果是ReferenceError: a is not defined <br>
+实际上这里的this指向的是window，如果window上面没有某个对象的话，都会输出undefined，所以这里的this.a也会输出undefined。
+
+
+
