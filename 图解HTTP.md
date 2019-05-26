@@ -74,7 +74,7 @@ Cookie：<br>
 1. 验证有状态，验证记录或者会话需要一直在服务端和客户端保持；<br>
 1. 登录验证之后session存在服务器端，session ID 存在客户端的Cookie中。一旦用户登出，则 session 在客户端和服务器端都被销毁。<br>
 1. 能够处理单域和子域，但是遇到跨域的问题就会变得难以处理。<br>
-1. cookie无法抵御csrf（跨站点请求伪造）攻击，因为在post请求的瞬间，cookie会被浏览器自动添加到请求头中。<br>
+1. cookie无法抵御csrf（跨站点请求伪造）攻击，因为在post请求的瞬间，cookie会被浏览器自动添加到请求头中。(可参考文献1)<br>
 
 Token：<br>
 1. 验证无状态，因为用户的状态在服务端的内存中是不存储的，所以这是一种无状态的认证机制。服务器不记录哪些用户登录了或者哪些 JWT 被发布了，而是每个请求都带上了服务器需要验证的token，token 存储在客户端，大多数通常在 local storage，也可以存在Cookie中。<br>
@@ -84,6 +84,7 @@ Token：<br>
 1. token比较大，如果 token 中包含很多声明，那问题就会变得比较严重。
 
 
-参考文献：https://zhuanlan.zhihu.com/p/27669892 <br>
-参考文献：https://juejin.im/post/5a7c6c415188257a780da590 <br>
-参考文献：https://cloud.tencent.com/developer/article/1130355
+参考文献1：https://zhuanlan.zhihu.com/p/27669892 <br>
+参考文献2：https://juejin.im/post/5a7c6c415188257a780da590 <br>
+参考文献3：https://cloud.tencent.com/developer/article/1130355 <br>
+参考文献4：https://www.jianshu.com/p/af8360b83a9f?spm=a2c4e.11153940.blogcont654868.10.7c1e280fzh7Wm5 <br>
