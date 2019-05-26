@@ -153,10 +153,31 @@ object.getNameFunc()执行之后实际上返回一个匿名函数，第二个括
 **es6箭头函数中this的指向** <br>
 > 箭头函数的this是在定义函数时绑定的，不是在执行过程中绑定的。简单的说，函数在定义时，this就继承了定义函数的对象。一旦确定了箭头函数的this指向，就无法进行修改。<br>
 
+例举1：<br>
 `function foo() { return (a)=>{console.log(this.a);} }`<br>
 `var obj1 = { a:2 };`<br>
 `var obj2 = { a:3 };`<br>
 `var bar = foo.call(obj1);`<br>
 `bar.call(obj2);`<br>
-打印：2
+打印：2 <br>
+
+例举2：<br>
+`function foo() {setTimeout(()=>{console.log(this.a)}, 1000)}`<br>
+`var obj = {a:1};`<br>
+`var a = 2;`<br>
+`foo.call(obj);`<br>
+打印：1 <br>
+
+如果将例举2中setTimeOut中的回调函数从箭头函数改为普通函数呢？<br>
+`function foo() {setTimeout(function(){console.log(this.a)}, 1000)}`<br>
+`var obj = {a:1};`<br>
+`var a = 2;`<br>
+`foo.call(obj);`<br>
+打印：2 <br>
+分析原因：异步函数的回调函数如果是普通函数（非箭头函数），则函数的this指向window。
+
+
+
+
+
 
