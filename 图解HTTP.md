@@ -68,6 +68,17 @@ session：<br>
 优点：数据能够持久化；实现了购物车同步；<br>
 缺点：增加了数据库的压力，速度慢。<br>
 
+## 拓展
+### Cookie和token的区别<br>
+Cookie：<br>
+1. 验证有状态，验证记录或者会话需要一直在服务端和客户端保持；<br>
+1. 登录验证之后session存在服务器端，session ID 存在客户端。一旦用户登出，则 session 在客户端和服务器端都被销毁。<br>
+Token：<br>
+1. 验证无状态。服务器不记录哪些用户登录了或者哪些 JWT 被发布了，而是每个请求都带上了服务器需要验证的token，token 存储在客户端，大多数通常在 local storage，也可以存在Cookie中。<br>
+1. 一旦用户登出，token 在客户端被销毁，不需要经过服务器端。
+1. token比较大，如果 token 中包含很多声明，那问题就会变得比较严重。
+
+
 参考文献：https://zhuanlan.zhihu.com/p/27669892 <br>
 参考文献：https://juejin.im/post/5a7c6c415188257a780da590 <br>
 参考文献：https://cloud.tencent.com/developer/article/1130355
