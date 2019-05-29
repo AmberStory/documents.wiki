@@ -24,14 +24,7 @@ await最好放在try中，如果请求出错可以就进行catch捕获。<br>
 `await db.post(doc);`<br>
 `})`<br>
 `}`<br>
-此时三个db.post(doc)是并发完成的，而不是继发执行。如果想继发执行，写法如下：<br>
-`async function(db) dbFun{`<br>
-`docs = [{},{},{}];`<br>
-`for(let doc in docs){`<br>
-`await db.post(doc);`<br>
-`})`<br>
-`}`<br>
-
+此时三个db.post(doc)是并发完成的，而不是继发执行。
 分享原因：
 forEach内部实现方法：
 `var arr = [1, 2, 3, 4, 5]`<br>
@@ -45,3 +38,37 @@ forEach内部实现方法：
 `arr.forEach(function (ele, index){`<br>
     `console.log(ele, index);`<br>
 })`<br>
+
+从forEach的内部实现原理来看，实际上是在for循环中调用forEach中传入的回调函数，上述代码经过forEach的转换之后，实际上变成了<br>
+`async function(db) dbFun{`<br>
+`docs = [{},{},{}];`<br>
+`async function(doc){`<br>
+`await db.post(doc);`<br>
+`}`<br>
+`async function(doc){`<br>
+`await db.post(doc);`<br>
+`}`<br>
+`async function(doc){`<br>
+`await db.post(doc);`<br>
+`}`<br>
+`}`<br>
+
+如果希望上述代码继发执行，写法如下：<br>
+`async function(db) dbFun{`<br>
+`docs = [{},{},{}];`<br>
+`for(let doc in docs){`<br>
+`await db.post(doc);`<br>
+`})`<br>
+`}`<br>
+
+如果希望多个请求并发执行，可以使用ES6的Promise.all方法。<br>
+`async function(db) dbFun{`<br>
+`docs = [{},{},{}];`<br>
+`return Promise.all(docs.map(function(doc){`<br>
+`return db.post(doc)`<br>
+`})).then(function(result){`<br>
+`console.log(result);`<br>
+`})`<br>
+
+
+
