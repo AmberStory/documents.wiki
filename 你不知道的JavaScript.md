@@ -41,7 +41,7 @@ let关键字将变量绑定在任意作用域中（通常是{···}内部）<br
 var a;  
 console.log(a);`
 <br>
-打印：2<br>
+打印：2 <br>
 分析原因：<br>
 上述代码的处理顺序实际上是：<br>
 `var a;  
@@ -55,10 +55,11 @@ console.log(a);`<br>
 分析原因：<br>
 上述代码的处理顺序实际上是：<br>
 `function foo() { var a; console.log(a); a=1; } foo();`<br>
+
 foo函数声明被提升了，因此可以先调用，再声明。函数里变量a的声明虽然也被提升，但打印之前并没有被赋值，所以回报undefined。另外注意，函数表达式并不会被提升。<br>
 
 `foo(); var foo = function bar() { ··· }`<br>
-打印：TypeError
+打印：TypeError <br>
 分析原因：<br>
 上述代码的处理顺序实际上是：<br>
 `var foo; foo(); foo = function () {}` <br>
@@ -93,7 +94,7 @@ foo函数声明被提升了，因此可以先调用，再声明。函数里变�
 > this的绑定规则分为四种：默认绑定、隐式绑定、显示绑定、new绑定 <br>
 
 **默认绑定** <br>
-> 不带任何修饰的函数引用进行调用的 <br>
+> 不带任何修饰的函数引用进行调用的。 <br>
 
 例举1：<br>
 `var a = 1; function foo() {console.log(a);} foo()` <br>
@@ -112,7 +113,7 @@ foo函数声明被提升了，因此可以先调用，再声明。函数里变�
 `console.log(object.getNameFunc()());`<br>
 打印：The Window <br>
 分析原因：<br>
-object.getNameFunc()执行之后实际上返回一个匿名函数，第二个括号表示执行这个匿名函数 <br>
+object.getNameFunc()执行之后实际上返回一个匿名函数，第二个括号表示执行这个匿名函数。返回的函数会先在自己的作用域内查找name变量，如果没有找到，则会到window对象上查找。 <br>
 
 **隐式绑定**
 > 当函数引用有上下文对象时，或者说被某个对象拥有或者包含，这个时候会产生隐式引用。<br>
@@ -120,7 +121,17 @@ object.getNameFunc()执行之后实际上返回一个匿名函数，第二个括
 例举1：<br>
 `var a=1; function foo() {console.log(this.a)} var obj = {a:2, foo: foo}; obj.foo();` <br>
 打印：2 <br>
-分享原因：当调用foo函数的时候，它的前面加上了对obj的引用。<br>
+分析原因：当调用foo函数的时候，它的前面加上了对obj的引用。<br>
+
+例举2：<br>
+`var arr = [1, 2, 3, 4, 5];`<br>
+`Array.prototype.myForEach = function(){`<br>
+    `var len = this.length;`<br>
+    `console.log(this);`<br>
+`}`<br>
+`arr.myForEach();`<br>
+打印：[1, 2, 3, 4, 5];<br>
+分析原因：myForEach方法被挂载在arr这个数组上，所以其内部的this指向arr数组。<br>
 
 注意一种情况：隐式丢失。<br>
 `var a=1; function foo() {console.log(this.a)} var obj = {a:2, foo: foo}; var fn = obj.foo;`<br>
