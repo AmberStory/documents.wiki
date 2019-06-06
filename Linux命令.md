@@ -11,7 +11,8 @@
 1. http://www.ruanyifeng.com/blog/2011/09/curl.html
 
 ## gzip
-gzip <file> 可以用来压缩文件 <br>
+gzip file 可以用来压缩文件 <br>
+gzip -dv file 用来解压压缩后的文件 <br>
 
 ### 参考文献
 1. http://man.linuxde.net/gzip
