@@ -1,3 +1,4 @@
+# async await与forEach的爱恨情仇
 ## async函数和await关键字
 async和await是由ES7提供的函数和关键字，async用于声明一个异步函数，await强制其他异步代码等待promise请求结果返回（相当于then的用法），但不能放在普通函数中使用，只能用在async函数里面使用。<br>
 `async function myFunction() {`<br>
