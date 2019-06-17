@@ -17,4 +17,4 @@ $&：插入匹配的子串。<br>
 `str = 'hello';`<br>
 `reg = /hell/;`<br>
 `str.replace(reg, '<span>$&</span>');`<br>
-// "<span>hell</span>o"<br>
+// `<span>`hell`</span>o`<br>
