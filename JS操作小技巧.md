@@ -1,7 +1,7 @@
 ## string类型数字快速转换为number类型数字
 a = '1'; typeof a;&nbsp;&nbsp;//"string"  
 a = +a; typeof a;&nbsp;&nbsp;//"number"  
-# es6解构并初始化  
+## es6解构并初始化  
 const {cityId, cityName} = data || { cityId: 0, cityName: ''}
 ## 多个条件判断取值，省略if的写法
 const url = {
@@ -18,3 +18,9 @@ $&：插入匹配的子串。<br>
 `reg = /hell/;`<br>
 `str.replace(reg, '<span>$&</span>');`<br>
 // `<span>`hell`</span>o`<br>
+$'(应该是朝右下方的点)：插入当前匹配的子串左边的内容<br>
+$n(n是0-9的数字)：插入正则中第n个括号匹配到的内容<br>
+`str = 'hello word';` <br>
+`reg = /(hello) (word)/;` <br>
+`str.replace(reg, '$2$1');` <br>
+// wordhello
