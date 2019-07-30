@@ -7,3 +7,7 @@
 ## 网页呼叫电话
 location.href="tel: 1008611";<br>
 等价于：`<a href="tel: 1008611">打电话</a>`
+
+## SVG标签属性
+stroke-dasharray：
+stroke-dashoffset：
