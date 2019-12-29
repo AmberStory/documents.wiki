@@ -1,7 +1,7 @@
 ## string类型与number类型互转
 a = '1'; typeof a;&nbsp;&nbsp;//"string"  
-a = +a; typeof a;&nbsp;&nbsp;//"number"
-b = 1; typeof b; &nbsp;&nbsp;//"number"
+a = +a; typeof a;&nbsp;&nbsp;//"number"<br>
+b = 1; typeof b; &nbsp;&nbsp;//"number"<br>
 b = 1+""; typeof b; &nbsp;&nbsp;//"string"
 ## es6解构并初始化  
 const {cityId, cityName} = data || { cityId: 0, cityName: ''}
