@@ -1,6 +1,8 @@
-## string类型数字快速转换为number类型数字
+## string类型与number类型互转
 a = '1'; typeof a;&nbsp;&nbsp;//"string"  
-a = +a; typeof a;&nbsp;&nbsp;//"number"  
+a = +a; typeof a;&nbsp;&nbsp;//"number"
+b = 1; typeof b; &nbsp;&nbsp;//"number"
+b = 1+""; typeof b; &nbsp;&nbsp;//"string"
 ## es6解构并初始化  
 const {cityId, cityName} = data || { cityId: 0, cityName: ''}
 ## 多个条件判断取值，省略if的写法
